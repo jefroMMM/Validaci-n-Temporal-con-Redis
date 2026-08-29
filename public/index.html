@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Validación temporal de códigos OTP con Redis" />
+    <title>Validación OTP · Redis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="brand"><span class="brand-mark">R</span><span>Redis OTP</span></div>
+        <p class="eyebrow">SEGURIDAD TEMPORAL</p>
+        <h1 id="page-title">Verifica tu correo en un minuto.</h1>
+        <p class="lead">Solicita un código de un solo uso. Redis lo elimina automáticamente al caducar o inmediatamente después de validarlo.</p>
+        <ul class="features" aria-label="Características">
+          <li><span>60</span> segundos de vigencia real</li>
+          <li><span>1×</span> utilización como máximo</li>
+          <li><span>HMAC</span> almacenado, nunca el OTP en claro</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="form-title">
+        <div class="stepper" aria-hidden="true">
+          <span class="step active" id="step-request">1</span><span class="line"></span><span class="step" id="step-verify">2</span>
+        </div>
+
+        <div id="request-panel">
+          <p class="kicker">PASO 1 DE 2</p>
+          <h2 id="form-title">Solicita tu código</h2>
+          <p class="muted">Lo enviaremos al buzón local de Mailpit.</p>
+          <form id="request-form" novalidate>
+            <label for="email">Correo electrónico</label>
+            <div class="input-wrap">
+              <span aria-hidden="true">@</span>
+              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="nombre@ejemplo.com" required />
+            </div>
+            <button type="submit" id="request-button"><span>Enviar código</span><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <div id="verify-panel" hidden>
+          <p class="kicker">PASO 2 DE 2</p>
+          <h2>Ingresa el OTP</h2>
+          <p class="muted">Código enviado a <strong id="email-display"></strong></p>
+          <form id="verify-form" novalidate>
+            <label for="otp">Código de 6 dígitos</label>
+            <input id="otp" class="otp-input" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required />
+            <div class="timer" id="timer" role="status"><span class="timer-dot"></span><span id="timer-text">Vigente por 60 segundos</span></div>
+            <button type="submit" id="verify-button"><span>Validar código</span><span aria-hidden="true">✓</span></button>
+          </form>
+          <button class="link-button" id="restart-button" type="button">Solicitar un código nuevo</button>
+        </div>
+
+        <div id="message" class="message" role="alert" aria-live="polite" hidden></div>
+        <p class="privacy">El contador es informativo. Redis decide la vigencia real en el servidor.</p>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
