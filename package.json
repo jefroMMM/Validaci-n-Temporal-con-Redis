@@ -6,14 +6,17 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run --exclude tests/expiry.integration.test.ts",
     "test:expiry": "vitest run tests/expiry.integration.test.ts --testTimeout=70000",
-    "test:all": "vitest run --testTimeout=70000",
-    "evidence:concurrency": "tsx scripts/concurrency-evidence.ts"
+    "test:all": "vitest run --testTimeout=70000 --maxWorkers=1 --minWorkers=1",
+    "evidence:concurrency": "tsx scripts/concurrency-evidence.ts",
+    "evidence:functional": "tsx scripts/generate-functional-evidence.ts",
+    "evidence:tests": "tsx scripts/generate-test-evidence.ts",
+    "evidence:serve": "tsx scripts/serve-evidence.ts"
   },
   "engines": {
     "node": ">=20"

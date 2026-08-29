@@ -1,0 +1,22 @@
+{
+  "runId": "3be71d35-1add-4c86-ac6b-4a6e66a422be",
+  "generatedAt": "2026-08-29T03:35:13.022Z",
+  "ttl": {
+    "initialPttl": 59997,
+    "configuredSeconds": 60
+  },
+  "expiry": {
+    "elapsedMs": 61014,
+    "existsAfter": 0,
+    "ttlAfter": -2,
+    "acceptedAfter": false
+  },
+  "concurrency": {
+    "results": [
+      true,
+      false
+    ],
+    "successes": 1,
+    "existsAfter": 0
+  }
+}

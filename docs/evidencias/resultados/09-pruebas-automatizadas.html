@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Pruebas automatizadas</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#e8ebf2;font-family:Segoe UI,Arial,sans-serif;padding:34px}.wrap{max-width:1180px;margin:auto}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.eyebrow{font-size:12px;letter-spacing:.18em;color:#7e8ba4;font-weight:700}h1{font-size:34px;margin:7px 0 0}.badge{color:#72e5a6;background:#113426;border:1px solid #1e6545;border-radius:999px;padding:8px 13px;font-size:12px}.terminal{background:#121a2d;border:1px solid #2c3650;border-radius:17px;box-shadow:0 28px 65px #03050b99;overflow:hidden}.bar{height:44px;background:#192237;border-bottom:1px solid #2c3650;padding:14px 18px;color:#92a0b9;font:12px Consolas,monospace}pre{margin:0;padding:23px 28px;font:13px/1.45 Consolas,'Courier New',monospace;white-space:pre-wrap;color:#cbd3e2}.foot{color:#7d899f;font-size:12px;margin-top:14px;text-align:right}</style></head><body><div class="wrap"><div class="head"><div><div class="eyebrow">EVIDENCIA AUTOMATIZADA REAL</div><h1>Calidad del proyecto verificada</h1></div><div class="badge">✓ Todo pasó</div></div><div class="terminal"><div class="bar">PowerShell · 2026-08-29T03:35:27.456Z</div><pre>$ npm run typecheck
+
+&gt; validacion-temporal-redis-otp@1.0.0 typecheck
+&gt; tsc -p tsconfig.json --noEmit
+
+
+[typecheck: CORRECTO]
+
+$ npm run lint
+
+&gt; validacion-temporal-redis-otp@1.0.0 lint
+&gt; eslint .
+
+
+[lint: CORRECTO]
+
+$ npm run build
+
+&gt; validacion-temporal-redis-otp@1.0.0 build
+&gt; tsc -p tsconfig.json
+
+
+[build: CORRECTO]
+
+$ npm test
+
+&gt; validacion-temporal-redis-otp@1.0.0 test
+&gt; vitest run --exclude tests/expiry.integration.test.ts
+
+
+ RUN  v3.2.7 C:/Users/masje/OneDrive/Desktop/Tarea clase Seminario
+
+ ✓ tests/otp.integration.test.ts (6 tests) 368ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:35:24
+   Duration  2.76s (transform 204ms, setup 0ms, collect 1.67s, tests 368ms, environment 0ms, prepare 195ms)
+
+
+[tests rápidos: CORRECTO]</pre></div><div class="foot">Salida capturada directamente de los comandos del proyecto.</div></div></body></html>
